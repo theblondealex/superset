@@ -48,16 +48,6 @@ jobs:
         with:
           artifact-prefix: desktop-superedset
           extra-manifest-names: superedset-mac.yml
-      - name: Create Linux update manifests
-        run: |
-          cd release-artifacts
-          for file in *-linux.yml; do
-            if [[ -f "$file" && "$file" != "superedset-linux.yml" && "$file" != "latest-linux.yml" ]]; then
-              cp "$file" superedset-linux.yml
-              cp "$file" latest-linux.yml
-              break
-            fi
-          done
       - name: Replace rolling release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
