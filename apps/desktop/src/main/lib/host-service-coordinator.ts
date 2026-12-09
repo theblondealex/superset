@@ -1132,7 +1132,9 @@ export class HostServiceCoordinator extends EventEmitter {
 			// Namespaced so terminals/agents spawned by the host service don't
 			// inherit a generic SENTRY_DSN — third-party tools with a Sentry SDK
 			// auto-pick it up and report into our project.
-			...(app.isPackaged && mainEnv.SENTRY_DSN_HOST_SERVICE
+			...(app.isPackaged &&
+				mainEnv.SENTRY_DSN_HOST_SERVICE &&
+				mainEnv.SAZABI_OTLP_URL_HOST_SERVICE
 				? {
 						HOST_SERVICE_SENTRY_DSN: mainEnv.SENTRY_DSN_HOST_SERVICE,
 						HOST_SERVICE_SAZABI_OTLP_URL: mainEnv.SAZABI_OTLP_URL_HOST_SERVICE,
