@@ -1,47 +1,16 @@
 # Superedset
 
-Superedset is Alexander's personal Superset build. It follows
-upstream `main`, adds one distribution commit, then adds
-one squashed commit for each open PR authored by `theblondealex` against
-`superset-sh/superset`.
+Superedset is Alexander's personal Superset build. It follows upstream `main`,
+with one GitLab integration commit and one distribution configuration commit.
+The GitLab commit is shared with PR #7018.
 
-## Branch rules
+## Updates
 
-- `upstream/main` is the untouched Superset source.
-- `origin/superedset-config` contains only the Superedset name, updater, build
-  workflow, and this guide.
-- `origin/main` is generated from the latest upstream `main`,
-  the configuration commit, and the open PR commits. Never develop or commit
-  directly on it.
-- Feature branches always start from `upstream/main`. This prevents Superedset
-  files from appearing in upstream PRs.
-
-Create a feature and open its PR normally:
-
-```bash
-git fetch upstream
-git switch -c feat/my-feature upstream/main
-# Make the change, then squash the branch to one commit.
-git push -u origin feat/my-feature
-gh pr create --repo superset-sh/superset --base main
-```
-
-Rebuild the personal branch after opening or updating a PR:
-
-```bash
-cd <path-to-your-main-worktree>
-bun run superedset:update
-```
-
-The command stops if the worktree is dirty or an open PR has more than one
-commit. It recreates `main`, pushes with `--force-with-lease`, and triggers the
-rolling Superedset release. Resolved integration commits are reused on later
-updates, including when the command runs from another Mac.
-
-The `Sync Superedset` GitHub workflow checks hourly for changes to upstream `main`. Pushes to fork feature branches also run it immediately, so an
-updated open PR produces a new build without waiting for the schedule. It does
-nothing when upstream and open PR commits are unchanged; otherwise it
-updates fork `main` and starts a signed release build.
+Use the `superedset-update` Codex skill to fetch upstream, rebase the fork,
+resolve conflicts, and verify the GitLab integration. The sync workflow is
+disabled; do not run `bun run superedset:update`, which rebuilds and force-pushes
+main automatically. Run the `Release Superedset` workflow manually after the
+updated branch is verified.
 
 ## Shared data
 
