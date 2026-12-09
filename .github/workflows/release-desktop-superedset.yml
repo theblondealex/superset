@@ -27,6 +27,7 @@ jobs:
     uses: ./.github/workflows/build-desktop.yml
     with:
       channel: superedset
+      environment: production
       version_suffix: "-superedset.${{ needs.metadata.outputs.version_timestamp }}"
       electron_builder_config: electron-builder.superedset.ts
       artifact_prefix: desktop-superedset
