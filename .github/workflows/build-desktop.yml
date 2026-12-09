@@ -261,6 +261,7 @@ jobs:
           if-no-files-found: error
 
   build-linux:
+    if: inputs.channel != 'superedset'
     name: Build - Linux (x64)
     runs-on: ubuntu-latest
     # Native modules link against the build system's glibc and libstdc++, so
