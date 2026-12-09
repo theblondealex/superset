@@ -1,13 +1,6 @@
 name: Sync Superedset
 
 on:
-  schedule:
-    - cron: "17 * * * *"
-  push:
-    branches-ignore:
-      - main
-      - superedset-config
-      - "backup/**"
   workflow_dispatch:
 
 permissions:
