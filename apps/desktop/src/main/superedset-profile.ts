@@ -2,7 +2,7 @@ import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { app } from "electron";
 
-if (app.getName() === "Superedset") {
+if (app.getVersion().includes("-superedset.")) {
 	const profilePath = path.join(app.getPath("appData"), "Superset");
 	mkdirSync(profilePath, { recursive: true });
 	app.setPath("userData", profilePath);
