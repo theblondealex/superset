@@ -183,6 +183,17 @@ jobs:
         if: always()
         run: security delete-keychain "$RUNNER_TEMP/superset-signing.keychain-db" || true
 
+      - name: Verify Superedset signature and notarization
+        if: inputs.channel == 'superedset'
+        working-directory: apps/desktop
+        run: |
+          set -euo pipefail
+          APP_DIR=$(find release -maxdepth 2 -name "*.app" -type d | head -1)
+          test -n "$APP_DIR"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP_DIR/Contents/Info.plist")" = "com.theblondealex.superedset"
+          codesign --verify --deep --strict "$APP_DIR"
+          spctl --assess --type execute "$APP_DIR"
+
       - name: Verify app-update.yml exists
         working-directory: apps/desktop
         run: |
