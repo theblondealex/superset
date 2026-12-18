@@ -36,7 +36,7 @@ on:
 jobs:
   build-macos:
     name: Build - macOS (${{ matrix.arch }})
-    runs-on: macos-latest
+    runs-on: ${{ inputs.channel == 'superedset' && matrix.arch == 'arm64' && fromJSON('["self-hosted", "macOS", "ARM64", "superedset-release"]') || 'macos-latest' }}
     timeout-minutes: 90
     environment: ${{ inputs.environment }}
 
