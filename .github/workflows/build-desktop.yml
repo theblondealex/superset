@@ -36,12 +36,13 @@ on:
 jobs:
   build-macos:
     name: Build - macOS (${{ matrix.arch }})
-    runs-on: ${{ inputs.channel == 'superedset' && matrix.arch == 'arm64' && fromJSON('["self-hosted", "macOS", "ARM64", "superedset-release"]') || 'macos-latest' }}
+    runs-on: ${{ inputs.channel == 'superedset' && fromJSON('["self-hosted", "macOS", "ARM64", "superedset-release"]') || 'macos-latest' }}
     timeout-minutes: 90
     environment: ${{ inputs.environment }}
 
     strategy:
       fail-fast: false
+      max-parallel: ${{ inputs.channel == 'superedset' && 1 || 2 }}
       matrix:
         arch: [arm64, x64]
 
@@ -56,13 +57,13 @@ jobs:
           bun-version-file: .bun-version
 
       - name: Setup Node.js for local runner
-        if: inputs.channel == 'superedset' && matrix.arch == 'arm64'
+        if: inputs.channel == 'superedset'
         uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: 22
 
       - name: Cache dependencies
-        if: inputs.channel != 'superedset' || matrix.arch != 'arm64'
+        if: inputs.channel != 'superedset'
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: |
